@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192311-4763-GDWQuestion71CompleteGraphEqualColorSpecialization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find a uniform formula for $F_{n,r}(t)$ for all $n\\ge1$ and $r>2$. Prove the following coefficient formula.\n$$\nP_r(z)=\\sum_{j=0}^{r-2}\\binom{r-2}{j}\\frac{z^j}{(j+1)!},\n\\qquad\nF_{n,r}(t)=(n-1)![z^{n-1}]\\frac{\\exp((1-nt)z)}{P_r(tz)^n}.\n$$ The coefficient $[z^{n-1}]$ is taken in $\\mathbb{Q}[t][[z]]$. The denominator has constant coefficient one.",
+          "title": "González D’León–Wachs Question 7.1 on equal-color specialization for complete graphs",
+          "value": "The formula evaluates the rank-marked Möbius polynomial for any finite number of colors in the original range. It packages the Möbius values across all ranks into one coefficient extraction."
+        },
+        "zh": {
+          "statement": "对所有 $n\\ge1$ 和 $r>2$，求 $F_{n,r}(t)$ 的统一公式。证明以下系数提取公式。\n$$\nP_r(z)=\\sum_{j=0}^{r-2}\\binom{r-2}{j}\\frac{z^j}{(j+1)!},\n\\qquad\nF_{n,r}(t)=(n-1)![z^{n-1}]\\frac{\\exp((1-nt)z)}{P_r(tz)^n}.\n$$ 在形式幂级数环 $\\mathbb{Q}[t][[z]]$ 中取 $[z^{n-1}]$。分母的常数项为一。",
+          "title": "González D’León–Wachs 第 7.1 问（完全图的等色特化）",
+          "value": "该公式求出了原问范围内任意有限色数的按秩计权莫比乌斯多项式，并以一次系数提取汇集各秩的莫比乌斯值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "Question 7.1 and equations (7.1)–(7.4), §7.1, p. 54. The weighted partitions and refinement are defined in §5.1, pp. 28–31.",
+        "path": "README.md",
+        "prior_credit": "González D’León and Wachs pose the equal-color specialization question. TrureTuring proves the displayed formula and its coefficient reversal in the fixed result cited as a prior solution.",
+        "revision": "725a89e32fdc4337d61acecca1f0a154c9de36e5",
+        "sha256": "029719e5f3aa65fe7ceb18a374719ebecf01ed2cb6d9fcb96f5ada23f1dc320c"
+      },
+      "state": "preparing",
+      "target_digest": "73f4509333c235f03368d627d7e57a816e911d480a2f7898cbc4c9b842ed0a60"
+    }
+  }
 }
