@@ -24,6 +24,30 @@
           "value": "该公式求出了原问范围内任意有限色数的按秩计权莫比乌斯多项式，并以一次系数提取汇集各秩的莫比乌斯值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admitted values are n=1 and r=3. The one-vertex polynomial and the evaluation at t=0 both equal one.",
+        "correspondence": {
+          "conclusion": "The identity evaluates the literal specialization as the specified coefficient over the rational polynomial ring in t, using a denominator with constant term one.",
+          "correspondence": "The formal carrier retains the same partition and finite color weights. The exponent counts vertices minus blocks. The target uses the first equality of the fixed upstream result with its color index shifted by one.",
+          "definitions": "Section 5.1 weights each connected block by a weak composition and orders the partitions by refinement and coordinatewise upper dominance. Equation (7.1) sums bottom Möbius values times the monomial of total block weight.",
+          "hypotheses": "The graph is complete on a positive number of vertices, and the number of retained colors is a finite integer greater than two.",
+          "reviewer": "site-review-tTiHWHSbyKE62hr2FmoYF7qZeXaLZmtNgWMPt_N4E8Q",
+          "scope": "This is the whole evaluation asked in Question 7.1. Applying coefficient reflection in degree n−1 also recovers the convention illustrated by equations (7.3) and (7.4).",
+          "source_statement": "Question 7.1 in §7.1, page 54 of arXiv:2608.08692v1, asks for formulas for the specialization of the complete-graph Ψ with its first r variables equal to t and the rest zero, for r>2."
+        },
+        "dependencies": "The target uses finite partitions, graph induced connectedness, incidence Möbius values, and formal power series. The prior solution provides the countable-to-finite specialization and the coefficient formula.",
+        "domains": "The parameter shifts range over all n≥1 and all finite r≥3. The marker t is the polynomial indeterminate and z is the separate power series variable.",
+        "evidence": {
+          "audit_sha256": "6a05582eec0808f987eb1440b56e989c0abaa6b805799b4989704290239713ec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8aa8734b05847a8752258fc4fab1ddcba4a99d3c245406d94cccc33f02039067"
+        },
+        "nonvacuity": "The singleton-zero partition exists for every admitted graph, and the formal reciprocal exists because the denominator has constant term one.",
+        "preparer": "site-publication-725a89e32fdc4337d61acecca1f0a154c9de36e5",
+        "reviewer": "site-review-tTiHWHSbyKE62hr2FmoYF7qZeXaLZmtNgWMPt_N4E8Q",
+        "source_sha256": "029719e5f3aa65fe7ceb18a374719ebecf01ed2cb6d9fcb96f5ada23f1dc320c",
+        "target_digest": "73f4509333c235f03368d627d7e57a816e911d480a2f7898cbc4c9b842ed0a60"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "725a89e32fdc4337d61acecca1f0a154c9de36e5",
         "sha256": "029719e5f3aa65fe7ceb18a374719ebecf01ed2cb6d9fcb96f5ada23f1dc320c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73f4509333c235f03368d627d7e57a816e911d480a2f7898cbc4c9b842ed0a60"
     }
   }

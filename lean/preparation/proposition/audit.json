@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first indices give one vertex and three colors. The two-color illustration preceding Question 7.1 is outside the requested range.",
+      "clause": "vertex-and-color-range",
+      "conclusion": "The equality evaluates the polynomial uniformly on the entire admissible set of vertex and finite color counts.",
+      "definitions": "Fin (n + 1) carries the vertices of the complete graph and Fin (q + 3) indexes the finite colors.",
+      "dependencies": "The vertex convention uses Fin and the two shifts use ordinary natural-number addition under the frozen target.",
+      "hypotheses": "The bounds n ≥ 1 and r > 2 are built into the two successor shifts, so both original parameters vary freely.",
+      "nonvacuity": "The index pair zero and zero is permitted and represents a one-vertex graph with its canonical singleton partition.",
+      "quantifiers": "The two universal natural-number binders independently enumerate all positive vertex counts and all integer color counts at least three.",
+      "scope_and_credit": "The quantifiers encode §7.1, Question 7.1 of González D’León and Wachs, arXiv:2608.08692v1, p. 54.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton block has weight sum zero, forcing every coordinate to zero. Every nonempty block in a complete graph induces a connected graph.",
+      "clause": "weighted-connected-partitions",
+      "conclusion": "The Lean carrier enumerates precisely the weighted set partitions in the frozen Möbius polynomial.",
+      "definitions": "Finpartition models a set partition of all vertices. The weight and connected fields model weak compositions and connected induced blocks.",
+      "dependencies": "The carrier uses Finpartition, finite sums over Fin r, and connectedness of the graph induced on a block.",
+      "hypotheses": "Each nonnegative coordinate is bounded by the block sum, which is at most the ambient vertex count. Setting weights outside the blocks to zero gives a unique representation.",
+      "nonvacuity": "The partition into singletons with zero weights supplies an admissible weighted partition for every allowed graph.",
+      "quantifiers": "Each actual partition block has one coordinate for each of the finitely many colors, with a constraint on the complete coordinate sum.",
+      "scope_and_credit": "These definitions are due to the original authors in §5.1, v1 text lines 1292–1341 and 1380–1396.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the same lower and upper partition, each block is its own unique child and equal weights satisfy reflexivity.",
+      "clause": "coordinatewise-refinement",
+      "conclusion": "The aggregate lower weight is bounded above by the upper weight in each coordinate, in the same direction as the source order.",
+      "definitions": "The underlying Finpartition order is refinement. GDW71.children picks the lower blocks contained in the upper block, and GDW71.childSum sums their weights.",
+      "dependencies": "GDW71.Refines supplies the partial order, and GDW71.instLocallyFiniteOrder supplies the finite incidence intervals.",
+      "hypotheses": "Underlying refinement ensures each lower block belongs to exactly one upper block, so the inequalities cover precisely the children used in §5.1.",
+      "nonvacuity": "The zero-weight singleton partition lies below each weighted partition because its underlying partition refines every one and every child sum is zero.",
+      "quantifiers": "For every ordered pair of weighted partitions, every upper block, and every finite color, the condition compares one coordinate.",
+      "scope_and_credit": "The two refinement clauses appear in v1 §5.1, text lines 1319–1326, in the original authors’ definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom has exactly as many blocks as vertices, so it contributes at rank zero and μ(bottom,bottom) is one.",
+      "clause": "bottom-and-mobius",
+      "conclusion": "The exponent is the number of vertices minus the number of partition blocks and pairs with the Möbius value from the bottom.",
+      "definitions": "GDW71.singletonZero is the singleton partition with zero coordinates. IncidenceAlgebra.mu ℤ supplies the integer Möbius value, embedded as a rational polynomial constant.",
+      "dependencies": "The frozen implementation uses the finite order, its order bottom, and the incidence algebra followed by Polynomial.C.",
+      "hypotheses": "The graph is complete and the colors are finite. The finite carrier and the refinement order give finite intervals for Möbius inversion.",
+      "nonvacuity": "The sum contains the bottom for every allowed index pair. In the one-vertex case it is the sole term.",
+      "quantifiers": "The sum is over every element of the finite weighted bond poset of K_n. Each summand uses the interval from the same bottom element.",
+      "scope_and_credit": "The original authors define the bottom in v1 §5.1, text lines 1394–1396, and use these incidence values in §7.1, equation (7.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero values of the marker are allowed. The only rank-zero contribution is from the singleton-zero bottom.",
+      "clause": "finite-color-specialization",
+      "conclusion": "The surviving monomial has degree n minus the number of blocks, since its total weight is the sum of all block sizes minus one per block.",
+      "definitions": "All summands with a positive exponent at an index beyond the first r vanish. The surviving weak compositions are precisely the finite-color ones.",
+      "dependencies": "The source specialization to the finite sum is recorded in CountableColors.sourceSpecialization_eq, which uses lower-interval transport in sourceMu_pad.",
+      "hypotheses": "The weights are coordinatewise nonnegative, so every element below a supported element is supported on the same colors and the lower interval is preserved.",
+      "nonvacuity": "There is always a term supported on the first r colors because the bottom has empty positive support.",
+      "quantifiers": "This specializes the same r colors simultaneously for every admissible vertex and color count, as a polynomial identity in t.",
+      "scope_and_credit": "The original question concerns the literal series of equation (7.1). The fixed prior solution proves its rank reversal as an additional equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the extracted coefficient is the constant coefficient and 0! is one. At t=0 the denominator is the constant series one.",
+      "clause": "formal-coefficient-formula",
+      "conclusion": "Lean multiplies the rescaled exponential with rate 1−nt by the nth power of the reciprocal of P_r(tz), then extracts degree n−1 and multiplies by (n−1)!.",
+      "definitions": "The auxiliary factor has j-th coefficient binom(r−2,j)/(j+1)!, zero for j>r−2. The formal series variable is distinct from the marker.",
+      "dependencies": "PowerSeries.mk, rescale, invOfUnit, exp, and coeff implement the displayed coefficient operations over Polynomial ℚ.",
+      "hypotheses": "The j=0 coefficient of the factor is one, so its rescaling by t and every integer positive power still have unit constant coefficient.",
+      "nonvacuity": "The formal inverse exists over the polynomial coefficient ring because its constant coefficient is a unit, including at the smallest vertex and color counts.",
+      "quantifiers": "The coefficient identity holds for every admissible pair as an equality in the rational polynomial ring in the indeterminate t.",
+      "scope_and_credit": "The coefficient expression is the first conjunct of TrureTuring result at 5f1bb01d92f79c036c93b564d2a7931573620ef4. González D’León and Wachs posed the evaluation problem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8aa8734b05847a8752258fc4fab1ddcba4a99d3c245406d94cccc33f02039067",
+  "repository": "lean4human/L4H-20261210-192311-4763-GDWQuestion71CompleteGraphEqualColorSpecialization",
+  "reviewer_operation": "site-review-tTiHWHSbyKE62hr2FmoYF7qZeXaLZmtNgWMPt_N4E8Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 7.1 is a single evaluation request for complete graphs and r greater than two. Reading equation (7.1) with the weight definition in §5.2 gives the degrees n−|π|. Section 5.1 and its finite-color intervals account for the carrier, order, bottom and Möbius values. The independent parameter shifts cover all requested vertices and colors, and the coefficient identity computes the entire polynomial. The examples in equations (7.3) and (7.4) use the degree-reflected convention, recovered by reflecting the coefficients of the literal specialization across degree n−1.",
+  "source_digest": "029719e5f3aa65fe7ceb18a374719ebecf01ed2cb6d9fcb96f5ada23f1dc320c",
+  "target_id": "proposition"
+}
